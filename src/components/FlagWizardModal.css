@@ -1,0 +1,82 @@
+.wizard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.wizard-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.wizard-progress-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wizard-progress-step {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  border: 2px solid #ddd;
+  background-color: white;
+  color: #999;
+}
+
+.wizard-progress-step.active {
+  background-color: #667eea;
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.wizard-progress-step.completed {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.wizard-progress-step.inactive {
+  background-color: white;
+  color: #999;
+  border-color: #ddd;
+}
+
+.wizard-progress-line {
+  width: 4rem;
+  height: 2px;
+  background-color: #ddd;
+  transition: background-color 0.3s;
+}
+
+.wizard-progress-line.completed {
+  background-color: #28a745;
+}
+
+.wizard-content {
+  min-height: 400px;
+  padding: 1rem 0;
+}
+
+@media (max-width: 768px) {
+  .wizard-progress-line {
+    width: 2rem;
+  }
+
+  .wizard-progress-step {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+}
+

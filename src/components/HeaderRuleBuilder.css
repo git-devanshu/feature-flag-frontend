@@ -1,0 +1,229 @@
+.header-rule-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.builder-header {
+  margin-bottom: 1rem;
+}
+
+.builder-header h4 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+  font-size: 1.25rem;
+}
+
+.builder-description {
+  margin: 0;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.expression-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.expression-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.2s;
+  background-color: #f9f9f9;
+}
+
+.expression-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background-color: white;
+}
+
+.expression-input.error {
+  border-color: #e74c3c;
+  background-color: #fee;
+}
+
+.expression-error {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  background-color: #fee;
+  border-radius: 4px;
+  border: 1px solid #fcc;
+}
+
+.expression-info {
+  color: #28a745;
+  font-size: 0.875rem;
+  padding: 0.5rem;
+  background-color: #d4edda;
+  border-radius: 4px;
+  border: 1px solid #c3e6cb;
+}
+
+.expression-info code {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 0.125rem 0.25rem;
+  border-radius: 2px;
+  font-size: 0.8125rem;
+}
+
+.expression-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.tool-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tool-section h5 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.snippet-btn {
+  padding: 0.5rem 0.75rem;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-family: 'Courier New', monospace;
+  transition: all 0.2s;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.snippet-btn:hover {
+  background-color: #f0f4ff;
+  border-color: #667eea;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.snippet-btn:active {
+  transform: translateY(0);
+}
+
+.op-label {
+  font-size: 0.75rem;
+  color: #666;
+  font-family: system-ui, sans-serif;
+  font-weight: normal;
+}
+
+.examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.example-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.example-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.example-btn {
+  padding: 0.75rem;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.example-btn:hover {
+  background-color: #f0f4ff;
+  border-color: #667eea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.example-btn code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: #2c3e50;
+  background-color: transparent;
+}
+
+.expression-help {
+  padding: 1.5rem;
+  background-color: #f0f7ff;
+  border: 1px solid #b3d9ff;
+  border-radius: 8px;
+}
+
+.expression-help h5 {
+  margin: 0 0 1rem 0;
+  color: #004085;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.expression-help ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #004085;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.expression-help li {
+  margin-bottom: 0.5rem;
+}
+
+.expression-help code {
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 0.125rem 0.25rem;
+  border-radius: 2px;
+  font-size: 0.8125rem;
+  font-family: 'Courier New', monospace;
+  color: #004085;
+}
+
+@media (max-width: 768px) {
+  .snippet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expression-tools {
+    padding: 1rem;
+  }
+}
+

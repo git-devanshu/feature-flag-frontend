@@ -1,0 +1,77 @@
+.confirmation-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.confirmation-message {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.confirmation-actions .btn {
+  min-width: 100px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirmation-actions .btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.confirmation-actions .btn-secondary:hover {
+  background-color: #d0d0d0;
+}
+
+.confirmation-actions .btn-danger {
+  background-color: #f44336;
+  color: white;
+}
+
+.confirmation-actions .btn-danger:hover {
+  background-color: #d32f2f;
+}
+
+.confirmation-actions .btn-warning {
+  background-color: #ff9800;
+  color: white;
+}
+
+.confirmation-actions .btn-warning:hover {
+  background-color: #f57c00;
+}
+
+.confirmation-actions .btn-primary {
+  background-color: #667eea;
+  color: white;
+}
+
+.confirmation-actions .btn-primary:hover {
+  background-color: #5568d3;
+}
+
+@media (max-width: 768px) {
+  .confirmation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirmation-actions .btn {
+    width: 100%;
+  }
+}
+

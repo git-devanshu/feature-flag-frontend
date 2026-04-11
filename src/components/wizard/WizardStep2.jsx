@@ -1,3 +1,4 @@
+import { BarChart3, ClipboardList, Globe, Hand, User } from 'lucide-react';
 import { useFlagWizard } from '../../contexts/FlagWizardContext';
 import './WizardSteps.css';
 
@@ -12,31 +13,31 @@ export const WizardStep2 = () => {
       value: 'PERCENTAGE',
       label: 'Percentage',
       description: 'Distribute users across groups by percentage',
-      icon: '📊',
+      Icon: BarChart3,
     },
     {
       value: 'MANUAL_USERS',
       label: 'Manual Users',
       description: 'Manually specify target users',
-      icon: '✋',
+      Icon: Hand,
     },
     {
       value: 'ATTRIBUTE',
       label: 'Attribute',
       description: 'Target users based on user attributes',
-      icon: '👤',
+      Icon: User,
     },
     {
       value: 'IP_BASED',
       label: 'IP Based',
       description: 'Target based on IP address ranges',
-      icon: '🌐',
+      Icon: Globe,
     },
     {
       value: 'HEADER_BASED',
       label: 'Header Based',
       description: 'Target based on HTTP headers',
-      icon: '📋',
+      Icon: ClipboardList,
     },
   ];
 
@@ -53,7 +54,9 @@ export const WizardStep2 = () => {
       <div className="form-group">
         <label className="form-label">Select Flag Type</label>
         <div className="rule-type-grid">
-          {flagTypes.map((type) => (
+          {flagTypes.map((type) => {
+            const TypeIcon = type.Icon;
+            return (
             <label
               key={type.value}
               className={`rule-type-option ${
@@ -68,12 +71,15 @@ export const WizardStep2 = () => {
                 onChange={(e) => updateWizardState({ flagType: e.target.value })}
               />
               <div className="rule-type-content">
-                <div className="rule-type-icon">{type.icon}</div>
+                <div className="rule-type-icon">
+                  <TypeIcon strokeWidth={2} aria-hidden />
+                </div>
                 <div className="rule-type-label">{type.label}</div>
                 <div className="rule-type-description">{type.description}</div>
               </div>
             </label>
-          ))}
+            );
+          })}
         </div>
       </div>
 

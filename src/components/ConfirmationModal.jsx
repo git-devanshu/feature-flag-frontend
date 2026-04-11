@@ -5,9 +5,12 @@ import './ConfirmationModal.css';
  * Confirmation Modal component
  */
 export const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message, confirmText = 'Confirm', cancelText = 'Cancel', variant = 'danger' }) => {
-  const handleConfirm = () => {
-    onConfirm();
-    onClose();
+  const handleConfirm = async () => {
+    try {
+      await Promise.resolve(onConfirm());
+    } finally {
+      onClose();
+    }
   };
 
   return (

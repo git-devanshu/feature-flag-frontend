@@ -241,7 +241,7 @@
 }
 
 .empty-state-icon {
-  font-size: 4rem;
+  margin-bottom: 0;
 }
 
 .empty-state h3 {

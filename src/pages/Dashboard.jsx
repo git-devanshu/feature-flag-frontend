@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FolderOpen } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { projectService } from '../services/projectService';
 import { useAuth } from '../hooks/useAuth';
@@ -94,7 +95,9 @@ export const Dashboard = () => {
         <div className="projects-grid">
           {projects.length === 0 ? (
             <div className="empty-state">
-              <div className="empty-state-icon">📁</div>
+              <div className="empty-state-icon" aria-hidden>
+                <FolderOpen strokeWidth={1.25} />
+              </div>
               <h3>No projects yet</h3>
               <p>Create your first project to get started with feature flags!</p>
               <button className="btn btn-primary" onClick={() => setModalOpen(true)}>

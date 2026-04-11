@@ -3,9 +3,9 @@ import { useState } from 'react';
 import './WizardSteps.css';
 
 /**
- * Wizard Step 3: Review & Create
+ * Wizard Step 4: Review & Create (or save when editing)
  */
-export const WizardStep4 = ({ onSubmit, environmentId }) => {
+export const WizardStep4 = ({ onSubmit, environmentId, isEditMode = false }) => {
   const { wizardState, previousStep } = useFlagWizard();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -47,19 +47,27 @@ export const WizardStep4 = ({ onSubmit, environmentId }) => {
     setLoading(true);
     setError('');
 
+    const trimmedDescription = (wizardState.flagDescription || '').trim();
+    if (!trimmedDescription) {
+      setError('Description is required. Go back to step 1 to add a description.');
+      setLoading(false);
+      return;
+    }
+
     try {
       // Build flag data according to API structure
       const flagData = {
         flagKey: wizardState.flagKey,
         flagName: wizardState.flagName,
-        description: wizardState.flagDescription || undefined,
+        description: trimmedDescription,
         flagType: wizardState.flagType,
         flagRules: buildFlagRules(),
       };
 
       await onSubmit(environmentId, flagData);
     } catch (err) {
-      setError(err.message || 'Failed to create flag');
+      setError(err.message || (isEditMode ? 'Failed to update flag' : 'Failed to create flag'));
+    } finally {
       setLoading(false);
     }
   };
@@ -88,7 +96,7 @@ export const WizardStep4 = ({ onSubmit, environmentId }) => {
   return (
     <div className="wizard-step">
       <div className="review-section">
-        <h3>Review Your Feature Flag</h3>
+        <h3>{isEditMode ? 'Review changes' : 'Review Your Feature Flag'}</h3>
 
         <div className="review-card">
           <div className="review-item">
@@ -101,7 +109,7 @@ export const WizardStep4 = ({ onSubmit, environmentId }) => {
           </div>
           <div className="review-item">
             <label>Description:</label>
-            <span>{wizardState.flagDescription || 'No description'}</span>
+            <span>{(wizardState.flagDescription || '').trim()}</span>
           </div>
           <div className="review-item">
             <label>Flag Type:</label>
@@ -140,7 +148,7 @@ export const WizardStep4 = ({ onSubmit, environmentId }) => {
           onClick={handleSubmit}
           disabled={loading}
         >
-          {loading ? 'Creating...' : 'Create Flag'}
+          {loading ? (isEditMode ? 'Saving...' : 'Creating...') : isEditMode ? 'Save changes' : 'Create Flag'}
         </button>
       </div>
     </div>

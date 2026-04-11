@@ -81,9 +81,25 @@
   line-height: 1.5;
 }
 
-.info-box strong {
-  display: block;
-  margin-bottom: 0.25rem;
+.info-box-text {
+  margin: 0;
+}
+
+.info-box-text strong {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.environment-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.environment-info-row svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: #2980b9;
 }
 
 .environment-modal-actions {

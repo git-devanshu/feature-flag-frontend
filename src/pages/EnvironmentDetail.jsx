@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
+import { ArrowLeft, Check, Clipboard, Flag, RefreshCw } from 'lucide-react';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { environmentService } from '../services/environmentService';
 import { flagService } from '../services/flagService';
 import { FlagWizardProvider } from '../contexts/FlagWizardContext';
@@ -11,8 +12,7 @@ import './EnvironmentDetail.css';
  * Environment detail page component
  */
 const EnvironmentDetailContent = () => {
-  const { projectId, environmentId } = useParams();
-  const navigate = useNavigate();
+  const { environmentId } = useParams();
   const location = useLocation();
   // Get environment and project data from navigation state if available
   const environmentFromState = location.state?.environment;
@@ -23,6 +23,9 @@ const EnvironmentDetailContent = () => {
   const [loading, setLoading] = useState(!environmentFromState); // Only show loading if we don't have environment data
   const [error, setError] = useState('');
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [wizardMode, setWizardMode] = useState('create');
+  const [wizardEditFlagId, setWizardEditFlagId] = useState(null);
+  const [wizardInitialFlag, setWizardInitialFlag] = useState(null);
   const [regenerating, setRegenerating] = useState(false);
   const [copiedApiKey, setCopiedApiKey] = useState(false);
   const [showRegenerateConfirm, setShowRegenerateConfirm] = useState(false);
@@ -79,14 +82,69 @@ const EnvironmentDetailContent = () => {
   const handleCreateFlag = async (envId, flagData) => {
     try {
       await flagService.createFlag(envId, flagData);
-      // Refresh flags list
       const flagsData = await flagService.getFlagsByEnvironment(environmentId);
       setFlags(flagsData);
       setWizardOpen(false);
+      setWizardMode('create');
+      setWizardEditFlagId(null);
+      setWizardInitialFlag(null);
       setError('');
     } catch (err) {
       throw new Error(err.response?.data?.message || err.message || 'Failed to create flag');
     }
+  };
+
+  const handleUpdateFlag = async (envId, flagData) => {
+    if (!wizardEditFlagId) {
+      throw new Error('Missing flag id for update');
+    }
+    try {
+      await flagService.updateFlag(wizardEditFlagId, {
+        environmentId: envId,
+        flagKey: flagData.flagKey,
+        flagName: flagData.flagName,
+        description: flagData.description,
+        flagType: flagData.flagType,
+        flagRules: flagData.flagRules,
+      });
+      const flagsData = await flagService.getFlagsByEnvironment(environmentId);
+      setFlags(flagsData);
+      setWizardOpen(false);
+      setWizardMode('create');
+      setWizardEditFlagId(null);
+      setWizardInitialFlag(null);
+      setError('');
+    } catch (err) {
+      throw new Error(err.response?.data?.message || err.message || 'Failed to update flag');
+    }
+  };
+
+  const handleWizardSubmit = async (envId, flagData) => {
+    if (wizardMode === 'edit') {
+      await handleUpdateFlag(envId, flagData);
+    } else {
+      await handleCreateFlag(envId, flagData);
+    }
+  };
+
+  const openCreateWizard = () => {
+    setWizardMode('create');
+    setWizardEditFlagId(null);
+    setWizardInitialFlag(null);
+    setWizardOpen(true);
+  };
+
+  const openEditWizard = (flag) => {
+    const flagId = flag?.id ?? flag?.flagId;
+    if (!flagId) {
+      setError('This flag is missing an id and cannot be edited.');
+      return;
+    }
+    setWizardMode('edit');
+    setWizardEditFlagId(flagId);
+    setWizardInitialFlag(flag);
+    setWizardOpen(true);
+    setError('');
   };
 
   const handleDeleteFlag = async (flagId) => {
@@ -102,10 +160,6 @@ const EnvironmentDetailContent = () => {
   const handleDeleteFlagClick = (flagId) => {
     setFlagToDelete(flagId);
     setShowDeleteFlagConfirm(true);
-  };
-
-  const handleUpdateFlag = (flagId) => {
-    navigate(`/projects/${projectId}/flags/${flagId}`);
   };
 
   if (loading) {
@@ -132,7 +186,8 @@ const EnvironmentDetailContent = () => {
       <div className="environment-header">
         <div className="environment-header-info">
           <Link to="/" className="back-link">
-            ← Back to Dashboard
+            <ArrowLeft size={18} strokeWidth={2} aria-hidden />
+            Back to Dashboard
           </Link>
           <h1>{environment.name}</h1>
         </div>
@@ -189,22 +244,32 @@ const EnvironmentDetailContent = () => {
                 <div className="api-key-wrapper">
                   <code className="api-key-display-value">{environment.apiKey}</code>
                   <button
+                    type="button"
                     className="btn-icon"
                     onClick={handleCopyApiKey}
                     title="Copy API key"
+                    aria-label={copiedApiKey ? 'Copied' : 'Copy API key'}
                   >
-                    {copiedApiKey ? '✓' : '📋'}
+                    {copiedApiKey ? (
+                      <Check size={18} strokeWidth={2.5} aria-hidden />
+                    ) : (
+                      <Clipboard size={18} strokeWidth={2} aria-hidden />
+                    )}
                   </button>
                 </div>
                 <p className="api-key-hint">
                   Use this API key to authenticate requests to the Feature Flags API
                 </p>
                 <button
+                  type="button"
                   className="btn btn-warning btn-full"
                   onClick={() => setShowRegenerateConfirm(true)}
                   disabled={regenerating}
                 >
-                  {regenerating ? 'Regenerating...' : '🔄 Regenerate API Key'}
+                  <span className="icon-btn-content">
+                    <RefreshCw size={18} strokeWidth={2} className={regenerating ? 'icon-spin' : ''} aria-hidden />
+                    {regenerating ? 'Regenerating...' : 'Regenerate API Key'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -214,16 +279,18 @@ const EnvironmentDetailContent = () => {
         <div className="flags-section">
           <div className="section-header">
             <h2>Feature Flags</h2>
-            <button className="btn btn-primary" onClick={() => setWizardOpen(true)}>
+            <button className="btn btn-primary" onClick={openCreateWizard}>
               + Create Flag
             </button>
           </div>
           {flags.length === 0 ? (
             <div className="empty-state">
-              <div className="empty-state-icon">🚩</div>
+              <div className="empty-state-icon" aria-hidden>
+                <Flag strokeWidth={1.25} />
+              </div>
               <h3>No flags yet</h3>
               <p>Create your first feature flag for this environment!</p>
-              <button className="btn btn-primary" onClick={() => setWizardOpen(true)}>
+              <button className="btn btn-primary" onClick={openCreateWizard}>
                 Create Your First Flag
               </button>
             </div>
@@ -271,7 +338,7 @@ const EnvironmentDetailContent = () => {
                           <div className="flag-actions">
                             <button
                               className="btn btn-sm btn-secondary"
-                              onClick={() => handleUpdateFlag(flag.id)}
+                              onClick={() => openEditWizard(flag)}
                               title="Edit flag"
                             >
                               Edit
@@ -298,9 +365,16 @@ const EnvironmentDetailContent = () => {
       {wizardOpen && (
         <FlagWizardModal
           isOpen={wizardOpen}
-          onClose={() => setWizardOpen(false)}
-          onSubmit={handleCreateFlag}
+          onClose={() => {
+            setWizardOpen(false);
+            setWizardMode('create');
+            setWizardEditFlagId(null);
+            setWizardInitialFlag(null);
+          }}
+          onSubmit={handleWizardSubmit}
           environmentId={environmentId}
+          mode={wizardMode}
+          initialFlag={wizardMode === 'edit' ? wizardInitialFlag : null}
         />
       )}
 

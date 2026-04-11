@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Check, Clipboard, X } from 'lucide-react';
 import { useFlagWizard } from '../contexts/FlagWizardContext';
 import './ManualUserTargeting.css';
 
@@ -149,7 +150,10 @@ export const ManualUserTargeting = () => {
           </label>
           <div className="input-actions">
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleBulkPaste}>
-              📋 Paste from Clipboard
+              <span className="paste-btn-inner">
+                <Clipboard strokeWidth={2} aria-hidden />
+                Paste from Clipboard
+              </span>
             </button>
             <button type="button" className="btn btn-secondary btn-sm" onClick={clearInput}>
               Clear
@@ -176,7 +180,9 @@ export const ManualUserTargeting = () => {
           <div className="users-list">
             {validationResults.valid.slice(0, 20).map((user, index) => (
               <div key={index} className="user-item user-valid">
-                <span className="user-icon">✓</span>
+                <span className="user-icon" aria-hidden>
+                  <Check strokeWidth={2.5} />
+                </span>
                 <code className="user-value">{user}</code>
                 <label className="toggle-switch">
                   <input
@@ -203,7 +209,9 @@ export const ManualUserTargeting = () => {
           <div className="users-list">
             {validationResults.invalid.map((user, index) => (
               <div key={index} className="user-item user-invalid">
-                <span className="user-icon">✗</span>
+                <span className="user-icon" aria-hidden>
+                  <X strokeWidth={2.5} />
+                </span>
                 <code className="user-value">{user}</code>
               </div>
             ))}

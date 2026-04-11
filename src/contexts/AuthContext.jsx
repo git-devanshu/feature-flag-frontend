@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useState, useEffect } from 'react';
 import { authService } from '../services/authService';
+import { SYSTEM_ADMIN } from '../constants/roles';
 
 export const AuthContext = createContext(null);
 
@@ -65,7 +66,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('user', JSON.stringify(userData));
       setUser(userData);
       setIsAuthenticated(true);
-      return { success: true };
+      return { success: true, role };
     } catch (error) {
       return {
         success: false,
@@ -87,7 +88,7 @@ export const AuthProvider = ({ children }) => {
       const loginResult = await login({ email: data.email, password: data.password });
       
       if (loginResult.success) {
-        return { success: true };
+        return { success: true, role: loginResult.role };
       } else {
         return {
           success: false,
@@ -111,10 +112,13 @@ export const AuthProvider = ({ children }) => {
     setIsAuthenticated(false);
   };
 
+  const isSystemAdmin = user?.role === SYSTEM_ADMIN;
+
   const value = {
     user,
     loading,
     isAuthenticated,
+    isSystemAdmin,
     login,
     register,
     logout,

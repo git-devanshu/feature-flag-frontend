@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AlertCircle, Check, Flag, Search, X } from 'lucide-react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { flagService } from '../services/flagService';
 import { FlagWizardProvider } from '../contexts/FlagWizardContext';
@@ -172,7 +173,9 @@ const FlagsContent = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             className="search-input"
           />
-          <span className="search-icon">🔍</span>
+          <span className="search-icon" aria-hidden>
+            <Search strokeWidth={2} />
+          </span>
         </div>
         <div className="filter-group">
           <select
@@ -213,7 +216,9 @@ const FlagsContent = () => {
               <tr>
                 <td colSpan="6" className="empty-state-cell">
                   <div className="empty-state">
-                    <div className="empty-state-icon">🚩</div>
+                    <div className="empty-state-icon" aria-hidden>
+                      <Flag strokeWidth={1.25} />
+                    </div>
                     <h3>No flags found</h3>
                     <p>
                       {searchQuery || statusFilter !== 'all' || typeFilter !== 'all'
@@ -241,7 +246,22 @@ const FlagsContent = () => {
                           onChange={() => handleToggleStatus(flag.id)}
                         />
                         <span className={`status-badge status-${status}`}>
-                          {status === 'enabled' ? '✓ Enabled' : status === 'partial' ? '~ Partial' : '✗ Disabled'}
+                          {status === 'enabled' ? (
+                            <>
+                              <Check strokeWidth={2.5} aria-hidden />
+                              Enabled
+                            </>
+                          ) : status === 'partial' ? (
+                            <>
+                              <AlertCircle strokeWidth={2} aria-hidden />
+                              Partial
+                            </>
+                          ) : (
+                            <>
+                              <X strokeWidth={2} aria-hidden />
+                              Disabled
+                            </>
+                          )}
                         </span>
                       </label>
                     </td>

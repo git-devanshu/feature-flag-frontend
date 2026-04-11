@@ -1,3 +1,5 @@
+import { useLayoutEffect } from 'react';
+import { Check } from 'lucide-react';
 import { Modal } from './Modal';
 import { useFlagWizard } from '../contexts/FlagWizardContext';
 import { WizardStep1 } from './wizard/WizardStep1';
@@ -7,10 +9,28 @@ import { WizardStep4 } from './wizard/WizardStep4';
 import './FlagWizardModal.css';
 
 /**
- * Flag creation wizard modal component
+ * @param {'create' | 'edit'} [props.mode]
+ * @param {import('../types').Flag | null} [props.initialFlag] Flag from API when mode is 'edit'
  */
-export const FlagWizardModal = ({ isOpen, onClose, onSubmit, environmentId }) => {
-  const { wizardState, resetWizard } = useFlagWizard();
+export const FlagWizardModal = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  environmentId,
+  mode = 'create',
+  initialFlag = null,
+}) => {
+  const { wizardState, resetWizard, loadWizardFromFlag } = useFlagWizard();
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    if (mode === 'edit') {
+      if (!initialFlag) return;
+      loadWizardFromFlag(initialFlag);
+    } else {
+      resetWizard();
+    }
+  }, [isOpen, mode, initialFlag, loadWizardFromFlag, resetWizard]);
 
   const handleClose = () => {
     resetWizard();
@@ -22,6 +42,8 @@ export const FlagWizardModal = ({ isOpen, onClose, onSubmit, environmentId }) =>
     resetWizard();
   };
 
+  const isEditMode = mode === 'edit';
+
   const getStepTitle = () => {
     switch (wizardState.step) {
       case 1:
@@ -31,9 +53,9 @@ export const FlagWizardModal = ({ isOpen, onClose, onSubmit, environmentId }) =>
       case 3:
         return 'Step 3: Rule Configuration';
       case 4:
-        return 'Step 4: Review & Create';
+        return isEditMode ? 'Step 4: Review & Save' : 'Step 4: Review & Create';
       default:
-        return 'Create Feature Flag';
+        return isEditMode ? 'Edit Feature Flag' : 'Create Feature Flag';
     }
   };
 
@@ -52,7 +74,7 @@ export const FlagWizardModal = ({ isOpen, onClose, onSubmit, environmentId }) =>
                     : 'inactive'
                 }`}
               >
-                {step < wizardState.step ? '✓' : step}
+                {step < wizardState.step ? <Check strokeWidth={2.5} aria-hidden /> : step}
               </div>
               {step < 4 && (
                 <div
@@ -70,7 +92,11 @@ export const FlagWizardModal = ({ isOpen, onClose, onSubmit, environmentId }) =>
           {wizardState.step === 2 && <WizardStep2 />}
           {wizardState.step === 3 && wizardState.flagType && <WizardStep3 />}
           {wizardState.step === 4 && (
-            <WizardStep4 onSubmit={handleSubmit} environmentId={environmentId} />
+            <WizardStep4
+              onSubmit={handleSubmit}
+              environmentId={environmentId}
+              isEditMode={isEditMode}
+            />
           )}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { SYSTEM_ADMIN } from '../constants/roles';
 import './Auth.css';
 
 /**
@@ -11,15 +12,15 @@ export const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login, isAuthenticated, loading: authLoading } = useAuth();
+  const { login, isAuthenticated, loading: authLoading, user } = useAuth();
   const navigate = useNavigate();
 
   // Redirect if already authenticated
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
-      navigate('/');
+      navigate(user?.role === SYSTEM_ADMIN ? '/adminconsole' : '/', { replace: true });
     }
-  }, [isAuthenticated, authLoading, navigate]);
+  }, [isAuthenticated, authLoading, navigate, user?.role]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,7 +30,7 @@ export const Login = () => {
     const result = await login({ email, password });
 
     if (result.success) {
-      navigate('/');
+      navigate(result.role === SYSTEM_ADMIN ? '/adminconsole' : '/', { replace: true });
     } else {
       setError(result.error || 'Login failed');
     }

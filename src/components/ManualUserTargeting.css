@@ -149,8 +149,9 @@
 }
 
 .user-icon {
-  font-size: 1.125rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .user-valid .user-icon {

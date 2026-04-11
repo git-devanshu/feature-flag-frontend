@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Info } from 'lucide-react';
 import { Modal } from './Modal';
 import './EnvironmentModal.css';
 
@@ -127,9 +128,12 @@ export const EnvironmentModal = ({ isOpen, onClose, onSubmit, loading = false })
         </div>
 
         <div className="environment-info">
-          <div className="info-box">
-            <strong>ℹ️ Note:</strong> An API key will be automatically generated for this environment
-            after creation. You can use it to integrate feature flags into your application.
+          <div className="info-box environment-info-row">
+            <Info size={18} strokeWidth={2} aria-hidden />
+            <p className="info-box-text">
+              <strong>Note:</strong> An API key will be automatically generated for this environment after
+              creation. You can use it to integrate feature flags into your application.
+            </p>
           </div>
         </div>
 

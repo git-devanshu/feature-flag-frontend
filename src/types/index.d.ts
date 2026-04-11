@@ -5,9 +5,28 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'user' | 'viewer';
+  role: 'admin' | 'user' | 'viewer' | 'SYSTEM_ADMIN';
   createdAt: string;
   updatedAt: string;
+}
+
+/** Row from GET /admin/user-list */
+export interface AdminUserRow {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: string;
+  isActive: boolean;
+}
+
+/** Row from GET /admin/environment-list */
+export interface AdminEnvironmentRow {
+  id: string;
+  projectId: string;
+  name: string;
+  apiKey: string;
+  isRevoked: boolean;
+  createdAt: string;
 }
 
 /**

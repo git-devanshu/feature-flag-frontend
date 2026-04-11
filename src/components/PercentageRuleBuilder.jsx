@@ -125,7 +125,7 @@
 
 //       {validationError && (
 //         <div className="validation-error">
-//           <span>⚠️ {validationError}</span>
+//           <span>{validationError}</span>
 //           <button type="button" className="btn-link" onClick={normalizePercentages}>
 //             Normalize to 100%
 //           </button>
@@ -203,7 +203,7 @@
 //         <div className="total-percentage">
 //           <strong>
 //             Total: {totalPercentage.toFixed(1)}%{' '}
-//             {totalPercentage === 100 && <span className="success">✓</span>}
+//             {totalPercentage === 100 && <span className="success">OK</span>}
 //           </strong>
 //         </div>
 //       </div>
@@ -212,8 +212,9 @@
 // };
 
 
-import { useFlagWizard } from '../contexts/FlagWizardContext';
 import { useEffect, useState } from 'react';
+import { AlertTriangle, Check, X } from 'lucide-react';
+import { useFlagWizard } from '../contexts/FlagWizardContext';
 import './PercentageRuleBuilder.css';
 
 export const PercentageRuleBuilder = () => {
@@ -232,7 +233,7 @@ export const PercentageRuleBuilder = () => {
         ).map(([name, percentage], idx) => ({
           id: String(idx + 1),
           name,
-          percentage: Math.round(Number(percentage)), // ✅ integer only
+          percentage: Math.round(Number(percentage)), // integer only
         }))
       : [
           { id: '1', name: 'Group A', percentage: 50 },
@@ -380,7 +381,10 @@ export const PercentageRuleBuilder = () => {
 
       {validationError && (
         <div className="validation-error">
-          <span>⚠️ {validationError}</span>
+          <span className="validation-error-icon">
+            <AlertTriangle size={16} strokeWidth={2} aria-hidden />
+            <span>{validationError}</span>
+          </span>
           <button
             type="button"
             className="btn-link"
@@ -410,8 +414,9 @@ export const PercentageRuleBuilder = () => {
                   className="btn-remove-group"
                   onClick={() => removeGroup(group.id)}
                   title="Remove group"
+                  aria-label="Remove group"
                 >
-                  ×
+                  <X size={16} strokeWidth={2} aria-hidden />
                 </button>
               )}
             </div>
@@ -476,7 +481,9 @@ export const PercentageRuleBuilder = () => {
           <strong>
             Total: {totalPercentage}%{' '}
             {totalPercentage === 100 && (
-              <span className="success">✓</span>
+              <span className="success percentage-success-icon" aria-hidden>
+                <Check strokeWidth={2.5} />
+              </span>
             )}
           </strong>
         </div>

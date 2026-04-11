@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { useFlagWizard } from '../contexts/FlagWizardContext';
 import './IPRuleBuilder.css';
 
@@ -101,7 +102,14 @@ export const IPRuleBuilder = () => {
           placeholder="e.g., 192.168.1.0/24"
           spellCheck={false}
         />
-        {error && <div className="validation-error">⚠️ {error}</div>}
+        {error && (
+          <div className="validation-error">
+            <span className="validation-error-icon">
+              <AlertTriangle size={16} strokeWidth={2} aria-hidden />
+              <span>{error}</span>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="form-group">

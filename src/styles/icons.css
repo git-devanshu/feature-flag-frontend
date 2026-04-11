@@ -1,0 +1,156 @@
+/* Lucide icons: sizing and layout helpers (used app-wide + admin) */
+
+.nav-icon-svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.sidebar-logout,
+.admin-sidebar-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sidebar-logout svg,
+.admin-sidebar-logout svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.header-menu-toggle svg,
+.admin-header-menu-toggle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: block;
+}
+
+.empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.empty-state-icon svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #bdc3c7;
+  opacity: 0.85;
+}
+
+.rule-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rule-type-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: inherit;
+}
+
+.wizard-progress-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wizard-progress-step svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-inline-gap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.icon-btn-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-spin {
+  animation: icon-spin 0.9s linear infinite;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  display: block;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-badge svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.validation-error-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.validation-error-icon svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.percentage-success-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.percentage-success-icon svg {
+  width: 1rem;
+  height: 1rem;
+  color: #27ae60;
+}
+
+.paste-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.paste-btn-inner svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.user-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}

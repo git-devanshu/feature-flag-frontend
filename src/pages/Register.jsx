@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { SYSTEM_ADMIN } from '../constants/roles';
 import './Auth.css';
 
 /**
@@ -13,15 +14,15 @@ export const Register = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { register, isAuthenticated, loading: authLoading } = useAuth();
+  const { register, isAuthenticated, loading: authLoading, user } = useAuth();
   const navigate = useNavigate();
 
   // Redirect if already authenticated
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
-      navigate('/');
+      navigate(user?.role === SYSTEM_ADMIN ? '/adminconsole' : '/', { replace: true });
     }
-  }, [isAuthenticated, authLoading, navigate]);
+  }, [isAuthenticated, authLoading, navigate, user?.role]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,7 +43,7 @@ export const Register = () => {
     const result = await register({ name, email, password });
 
     if (result.success) {
-      navigate('/');
+      navigate(result.role === SYSTEM_ADMIN ? '/adminconsole' : '/', { replace: true });
     } else {
       setError(result.error || 'Registration failed');
     }

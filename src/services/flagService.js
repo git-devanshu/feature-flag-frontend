@@ -41,7 +41,7 @@ export const flagService = {
   /**
    * Update flag
    * @param {string} flagId
-   * @param {object} data - {flagKey, flagName, description, flagType, flagRules}
+   * @param {object} data - {environmentId, flagKey, flagName, description, flagType, flagRules}
    * @returns {Promise<{message: string, timestamp: string}>}
    */
   async updateFlag(flagId, data) {

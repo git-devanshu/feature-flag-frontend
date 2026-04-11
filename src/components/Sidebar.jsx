@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { Home, LogOut } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import './Sidebar.css';
 
@@ -36,7 +37,9 @@ export const Sidebar = ({ isOpen, onClose }) => {
               className={`sidebar-nav-item ${isActive('/') && !location.pathname.startsWith('/projects/') ? 'active' : ''}`}
               onClick={onClose}
             >
-              <span className="sidebar-nav-icon">🏠</span>
+              <span className="sidebar-nav-icon" aria-hidden>
+                <Home className="nav-icon-svg" strokeWidth={2} />
+              </span>
               <span>Dashboard</span>
             </Link>
           </nav>
@@ -52,8 +55,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
               <div className="sidebar-user-email">{user?.email || ''}</div>
             </div>
           </div>
-          <button className="sidebar-logout" onClick={handleLogout}>
-            <span>🚪</span>
+          <button type="button" className="sidebar-logout" onClick={handleLogout}>
+            <LogOut strokeWidth={2} aria-hidden />
             <span>Logout</span>
           </button>
         </div>

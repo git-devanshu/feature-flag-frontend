@@ -48,21 +48,28 @@ export const WizardStep1 = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!wizardState.flagKey || !wizardState.flagName) {
+    const trimmedDesc = (wizardState.flagDescription || '').trim();
+    if (!wizardState.flagName || !trimmedDesc) {
       return;
     }
-    // Auto-generate key if empty
-    if (!wizardState.flagKey && wizardState.flagName) {
-      const generatedKey = wizardState.flagName
+    let flagKey = wizardState.flagKey;
+    if (!flagKey && wizardState.flagName) {
+      flagKey = wizardState.flagName
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
-      updateWizardState({ flagKey: generatedKey });
     }
+    if (!flagKey) {
+      return;
+    }
+    updateWizardState({ flagKey, flagDescription: trimmedDesc });
     nextStep();
   };
 
-  const isValid = wizardState.flagKey && wizardState.flagName;
+  const isValid =
+    wizardState.flagKey &&
+    wizardState.flagName &&
+    (wizardState.flagDescription || '').trim().length > 0;
 
   return (
     <form onSubmit={handleSubmit} className="wizard-step">
@@ -105,7 +112,7 @@ export const WizardStep1 = () => {
 
       <div className="form-group">
         <label htmlFor="flag-description" className="form-label">
-          Description
+          Description <span className="required">*</span>
         </label>
         <textarea
           id="flag-description"
@@ -114,7 +121,9 @@ export const WizardStep1 = () => {
           onChange={(e) => updateWizardState({ flagDescription: e.target.value })}
           placeholder="Describe what this feature flag does..."
           rows={4}
+          required
         />
+        <small className="form-hint">Required. Explain what this flag controls and when it should be used.</small>
       </div>
 
       <div className="wizard-actions">
